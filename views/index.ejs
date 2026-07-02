@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student List App</title>
+    <!-- Bootstrap CSS from CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Bootstrap Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Student List App</a>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/addStudent">Add new student</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container text-center mt-4">
+        <h2>Students from Student List App Database</h2>
+
+        <table class="table align-middle mt-3">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Student Image</th>
+                    <th>Dob</th>
+                    <th>Contact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop through every student passed from app.js -->
+                <% for (let i = 0; i < students.length; i++) { %>
+                    <tr>
+                        <!-- Name is a clickable link to that student's detail page -->
+                        <td><a href="/student/<%= students[i].studentId %>"><%= students[i].name %></a></td>
+                        <td><img src="<%= students[i].image %>" width="60"></td>
+                        <!-- Format the date nicely, e.g. "May 08, 2007" -->
+                        <td><%= new Date(students[i].dob).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) %></td>
+                        <td><%= students[i].contact %></td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

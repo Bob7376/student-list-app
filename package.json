@@ -1,0 +1,14 @@
+{
+  "name": "studentlistapp",
+  "version": "1.0.0",
+  "description": "Week 8 Activity - C237 Student List App",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.10.0"
+  }
+}
